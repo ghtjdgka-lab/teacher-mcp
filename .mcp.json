@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "hwp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--with", "mcp==1.29.0", "hwp-mcp"]
+    },
+    "hwp-page": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--no-project", "--with", "mcp==1.29.0", "--with", "pywin32", "python", "mcp/hwp-page/server.py"],
+      "env": {"PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    },
+    "google-sheets": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--no-project", "--with-requirements", "mcp/google-sheets/requirements.txt", "python", "mcp/google-sheets/server.py"],
+      "env": {"PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    },
+    "google-drive": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--no-project", "--with-requirements", "mcp/google-sheets/requirements.txt", "python", "mcp/google-drive/server.py"],
+      "env": {"PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    }
+  }
+}
