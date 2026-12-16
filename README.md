@@ -44,13 +44,14 @@ VS Code → [파일] → [폴더 열기] → 바탕화면의 `teacher-mcp` 폴�
    Google Sheets API · Google Drive API · Google Docs API · Google Slides API · Apps Script API
 3. [OAuth 동의 화면] 을 «외부» 로 만들고, [테스트 사용자] 에 **본인 구글 주소**를 넣습니다.
 4. [사용자 인증 정보] → [사용자 인증 정보 만들기] → [OAuth 클라이언트 ID] → 유형 **데스크톱 앱** → 만들기.
-   나오는 **클라이언트 ID** 와 **클라이언트 보안 비밀번호** 를 복사해 둡니다.
-5. 이 폴더의 `.env.example` 을 복사해 이름을 **`.env`** 로 바꾸고, 두 값을 `=` 뒤에 붙여넣은 뒤 저장합니다 (탭에 ● 가 남아 있으면 저장 안 된 것).
+   만든 뒤 나오는 창에서 **[JSON 다운로드]** 를 누릅니다.
+5. 받은 파일(`client_secret_….json`)의 이름을 **`credentials.json`** 으로 바꿔 이 폴더의 **`.claude\google-mcp\`** 안에 넣습니다.
 6. VS Code 에서 [터미널] → [새 터미널] 을 열고 아래를 실행합니다. 브라우저가 뜨면 본인 구글 계정으로 [허용]:
    ```powershell
-   uv run --no-project --with-requirements mcp/google-sheets/requirements.txt python mcp/google-sheets/auth_setup.py
+   uv run --no-project --with-requirements mcp/google-sheets/requirements.txt python -c "import sys; sys.path.insert(0, 'mcp/google-sheets'); import server; server.creds(); print('로그인 완료')"
    ```
-   «✅ 인증 완료» 가 나오면 `mcp/google-sheets/token.json` 이 생깁니다. 이 파일과 `.env` 는 **절대 남에게 주거나 깃에 올리지 마세요** (`.gitignore` 로 막아 두었습니다).
+   «로그인 완료» 가 나오면 `.claude\google-mcp\token.json` 이 생깁니다. `credentials.json` 과 `token.json` 은 **절대 남에게 주거나 깃에 올리지 마세요** (`.gitignore` 로 막아 두었습니다).
+   «확인되지 않은 앱» 화면이 나오면 [고급] → [(프로젝트 이름)(으)로 이동] 을 누르면 됩니다.
 
 ## 4. 연결 확인
 
@@ -62,5 +63,5 @@ VS Code → [파일] → [폴더 열기] → 바탕화면의 `teacher-mcp` 폴�
 
 - **잘못하신 게 아닙니다.** 대부분 아래 중 하나입니다.
 - `/mcp` 목록에 안 보임 → VS Code 를 껐다 켰는지, `uv` 를 설치한 뒤 PowerShell·VS Code 를 다시 열었는지 확인하세요.
-- 구글 서버만 실패 → `.env` 파일 이름(앞에 점)과 두 값이 맞는지, 3-6 단계를 했는지 확인하세요.
+- 구글 서버만 실패 → `.claude\google-mcp\credentials.json` 이 있는지(이름 끝이 `.json.json` 이 아닌지), 3-6 단계를 했는지 확인하세요.
 - 한글 서버만 실패 → 한컴오피스 한글이 설치되어 있는지 확인하세요. 처음 쓸 때 한글 «보안 승인» 창이 뜨면 [모두 허용] 을 누르세요.
